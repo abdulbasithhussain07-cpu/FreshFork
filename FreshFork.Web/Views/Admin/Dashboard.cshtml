@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var recentOrders = (List<Order>)ViewData["RecentOrders"]!;
+}
+
+<section class="ff-page-header">
+    <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+        <div>
+            <h1 class="mb-1">Dashboard</h1>
+            <p class="text-muted-page mb-0">Welcome back to the FreshFork kitchen control room.</p>
+        </div>
+        <form method="post" asp-action="Logout" class="m-0">
+            <button class="btn btn-outline-light btn-sm" type="submit"><i class="bi bi-box-arrow-right me-1"></i>Logout</button>
+        </form>
+    </div>
+</section>
+
+<div class="container" style="margin-top:-2.5rem;">
+    <div class="row g-4">
+        <div class="col-6 col-lg-3">
+            <div class="ff-stat-card">
+                <div class="icon" style="background:linear-gradient(135deg,#e85d04,#ff9e00);"><i class="bi bi-bag-check"></i></div>
+                <div><div class="value">@ViewData["TotalOrders"]</div><div class="label">Total Orders</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="ff-stat-card">
+                <div class="icon" style="background:linear-gradient(135deg,#2a9d8f,#57cc99);"><i class="bi bi-journal-text"></i></div>
+                <div><div class="value">@ViewData["TotalFoods"]</div><div class="label">Food Items</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="ff-stat-card">
+                <div class="icon" style="background:linear-gradient(135deg,#4361ee,#4cc9f0);"><i class="bi bi-people"></i></div>
+                <div><div class="value">@ViewData["TotalCustomers"]</div><div class="label">Customers</div></div>
+            </div>
+        </div>
+        <div class="col-6 col-lg-3">
+            <div class="ff-stat-card">
+                <div class="icon" style="background:linear-gradient(135deg,#7209b7,#b5179e);"><i class="bi bi-currency-rupee"></i></div>
+                <div><div class="value">₹@(((decimal)ViewData["TotalRevenue"]!).ToString("N0"))</div><div class="label">Revenue</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-lg-4">
+            <div class="ff-table-card p-4">
+                <h5 class="ff-section-title mb-3">Quick Actions</h5>
+                <div class="d-grid gap-2">
+                    <a class="btn ff-btn-primary" asp-action="Create"><i class="bi bi-plus-circle me-1"></i>Add New Food Item</a>
+                    <a class="btn ff-btn-outline" asp-action="Foods"><i class="bi bi-pencil-square me-1"></i>Manage Food Items (@ViewData["TotalFoods"])</a>
+                    <a class="btn ff-btn-outline" asp-action="Categories"><i class="bi bi-tags me-1"></i>Manage Categories</a>
+                    <a class="btn ff-btn-outline" asp-action="Orders">
+                        <i class="bi bi-bag me-1"></i>View Orders
+                        @if ((int)ViewData["PendingOrders"]! > 0)
+                        {
+                            <span class="badge bg-danger ms-2">@ViewData["PendingOrders"] pending</span>
+                        }
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8">
+            <div class="ff-table-card p-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="ff-section-title mb-0">Recent Orders</h5>
+                    <a class="small" asp-action="Orders">View all <i class="bi bi-arrow-right"></i></a>
+                </div>
+                @if (recentOrders.Count == 0)
+                {
+                    <p class="text-muted mb-0">No orders yet. Orders will appear here as customers place them.</p>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table ff-table">
+                            <thead><tr><th>Order</th><th>Customer</th><th>Placed</th><th class="text-end">Total</th><th>Status</th></tr></thead>
+                            <tbody>
+                            @foreach (var o in recentOrders)
+                            {
+                                <tr>
+                                    <td><a class="fw-semibold text-decoration-none" asp-action="OrderDetails" asp-route-id="@o.Id">@o.OrderNumber</a></td>
+                                    <td>@o.Customer?.Name</td>
+                                    <td class="small text-muted">@o.PlacedAt.ToLocalTime().ToString("dd MMM, h:mm tt")</td>
+                                    <td class="text-end">₹@o.TotalAmount.ToString("0")</td>
+                                    <td><span class="ff-order-badge ff-status-@o.Status">@o.Status</span></td>
+                                </tr>
+                            }
+                            </tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

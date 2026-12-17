@@ -1,0 +1,62 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order {Model.OrderNumber}";
+}
+
+<section class="ff-page-header">
+    <div class="container">
+        <h1 class="mb-0">Order @Model.OrderNumber</h1>
+    </div>
+</section>
+
+<div class="container" style="margin-top:-2.5rem;max-width:900px;">
+    <div class="ff-table-card p-4">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h5 class="ff-section-title">Customer</h5>
+                <p class="mb-1"><strong>@Model.Customer?.Name</strong></p>
+                <p class="mb-1"><i class="bi bi-telephone me-2 text-muted"></i>@Model.Customer?.PhoneNumber</p>
+                <p class="mb-1"><i class="bi bi-geo-alt me-2 text-muted"></i>@Model.DeliveryAddress</p>
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <p class="mb-0 small text-muted"><i class="bi bi-sticky me-2"></i>@Model.Notes</p>
+                }
+                <h5 class="ff-section-title mt-4">Summary</h5>
+                <p class="mb-1 small text-muted">Placed: @Model.PlacedAt.ToLocalTime().ToString("dd MMM yyyy, h:mm tt")</p>
+                <div class="ff-summary-row"><span>Subtotal</span><span>₹@Model.Subtotal.ToString("0.00")</span></div>
+                <div class="ff-summary-row"><span>GST (5%)</span><span>₹@Model.TaxAmount.ToString("0.00")</span></div>
+                <div class="ff-summary-row"><span>Delivery</span><span>@(Model.DeliveryCharge == 0 ? "FREE" : $"₹{Model.DeliveryCharge:0.00}")</span></div>
+                <div class="ff-summary-row ff-summary-total"><span>Total</span><span>₹@Model.TotalAmount.ToString("0.00")</span></div>
+            </div>
+            <div class="col-md-6">
+                <h5 class="ff-section-title">Update Status</h5>
+                <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-2 mb-4">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="id" value="@Model.Id" />
+                    <select name="status" class="form-select" asp-items="Html.GetEnumSelectList<OrderStatus>()"></select>
+                    <button class="btn ff-btn-primary text-nowrap" type="submit">Update</button>
+                </form>
+
+                <h5 class="ff-section-title">Items</h5>
+                <table class="table ff-table">
+                    <thead><tr><th>Item</th><th class="text-center">Qty</th><th class="text-end">Total</th></tr></thead>
+                    <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <img class="thumb me-2" src="@(item.ImageUrl ?? "/images/foods/fallback.svg")" alt="@item.FoodName"
+                                     onerror="this.onerror=null;this.src='/images/foods/fallback.svg';" style="display:inline-block;" />
+                                @item.FoodName
+                            </td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-end">₹@item.LineTotal.ToString("0")</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+                <a class="btn btn-sm ff-btn-light" asp-action="Orders"><i class="bi bi-arrow-left me-1"></i>Back to Orders</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,106 @@
+@model Cart
+@{
+    ViewData["Title"] = "Your Cart";
+}
+
+<section class="ff-page-header text-center">
+    <div class="container">
+        <h1>Your Cart</h1>
+        <p class="text-muted-page mb-0">@Model.Count item(s) ready to cook</p>
+    </div>
+</section>
+
+<div class="container">
+    <div style="margin-top:-3rem;">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="ff-cart-card ff-empty-state">
+                <i class="bi bi-bag-x"></i>
+                <h4 class="mt-3">Your cart is empty</h4>
+                <p class="mb-3">Looks like you haven't added anything yet. Let's fix that!</p>
+                <a class="btn ff-btn-primary" asp-controller="Menu" asp-action="Index"><i class="bi bi-journal-text me-1"></i>Browse the Menu</a>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="ff-cart-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0 ff-section-title">Cart Items</h5>
+                            <form asp-action="Clear" method="post">
+                                <button class="btn btn-sm btn-outline-danger" type="submit"><i class="bi bi-trash me-1"></i>Clear cart</button>
+                            </form>
+                        </div>
+
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="ff-cart-item">
+                                <img src="@item.ImageUrl" alt="@item.Name"
+                                     onerror="this.onerror=null;this.src='/images/foods/fallback.svg';" />
+                                <div class="flex-grow-1">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="@((item.IsVeg ? "ff-veg-dot" : "ff-nonveg-dot"))"></span>
+                                        <strong class="text-dark">@item.Name</strong>
+                                        @if (!item.IsAvailable)
+                                        {
+                                            <span class="ff-chip ff-chip-unavailable">Unavailable</span>
+                                        }
+                                    </div>
+                                    <div class="small text-muted">₹@item.UnitPrice.ToString("0") each</div>
+
+                                    <form asp-action="Update" method="post" class="d-inline mt-2">
+                                        <input type="hidden" name="foodItemId" value="@item.FoodItemId" />
+                                        <div class="ff-qty-group">
+                                            <button type="submit" name="quantity" value="@(item.Quantity - 1)" aria-label="Decrease">−</button>
+                                            <span class="qty">@item.Quantity</span>
+                                            <button type="submit" name="quantity" value="@(item.Quantity + 1)" aria-label="Increase">+</button>
+                                        </div>
+                                    </form>
+                                    <form asp-action="Remove" method="post" class="d-inline ms-2">
+                                        <input type="hidden" name="foodItemId" value="@item.FoodItemId" />
+                                        <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="bi bi-x-lg"></i> Remove</button>
+                                    </form>
+                                </div>
+                                <div class="ff-price text-nowrap">₹@item.LineTotal.ToString("0")</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="ff-cart-card p-4 ff-summary">
+                        <h5 class="ff-section-title mb-3">Bill Details</h5>
+                        <div class="ff-summary-row"><span>Subtotal</span><span>₹@Model.Subtotal.ToString("0.00")</span></div>
+                        <div class="ff-summary-row"><span>GST (5%)</span><span>₹@Model.TaxAmount.ToString("0.00")</span></div>
+                        <div class="ff-summary-row">
+                            <span>Delivery Charge</span>
+                            <span>
+                                @if (Model.DeliveryCharge == 0)
+                                {
+                                    <span class="text-success fw-semibold">FREE</span>
+                                }
+                                else
+                                {
+                                    <span>₹@Model.DeliveryCharge.ToString("0.00")</span>
+                                }
+                            </span>
+                        </div>
+                        @if (Model.Subtotal > 0 && Model.DeliveryCharge > 0)
+                        {
+                            <div class="small text-success mb-1">
+                                <i class="bi bi-info-circle me-1"></i>Add ₹@((Cart.FreeDeliveryThreshold - Model.Subtotal).ToString("0")) more for free delivery!
+                            </div>
+                        }
+                        <div class="ff-summary-row ff-summary-total"><span>Total</span><span>₹@Model.Total.ToString("0.00")</span></div>
+
+                        <a class="btn ff-btn-primary w-100 mt-3" asp-controller="Orders" asp-action="Checkout">
+                            <i class="bi bi-bag-check me-1"></i>Proceed to Checkout
+                        </a>
+                        <a class="btn ff-btn-light w-100 mt-2" asp-controller="Menu" asp-action="Index">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

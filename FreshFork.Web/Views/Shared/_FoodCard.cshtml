@@ -1,0 +1,48 @@
+@model FoodItem
+<div class="ff-food-card">
+    <div class="img-wrap">
+        <div class="badges">
+            <span class="@((Model.IsVeg ? "ff-veg-dot" : "ff-nonveg-dot"))" title="@(Model.IsVeg ? "Veg" : "Non-Veg")"></span>
+            @if (Model.IsSpecial)
+            {
+                <span class="ff-chip ff-chip-special"><i class="bi bi-star-fill"></i> Special</span>
+            }
+            else if (Model.IsPopular)
+            {
+                <span class="ff-chip ff-chip-popular"><i class="bi bi-fire"></i> Popular</span>
+            }
+            @if (!Model.IsAvailable)
+            {
+                <span class="ff-chip ff-chip-unavailable">Unavailable</span>
+            }
+        </div>
+        <a asp-controller="Menu" asp-action="Details" asp-route-id="@Model.Id">
+            <img src="@Model.ImagePath" alt="@Model.Name" loading="lazy"
+                 onerror="this.onerror=null;this.src='/images/foods/fallback.svg';" />
+        </a>
+    </div>
+    <div class="body">
+        <a asp-controller="Menu" asp-action="Details" asp-route-id="@Model.Id" class="text-decoration-none">
+            <div class="name">@Model.Name</div>
+        </a>
+        <div class="cat"><i class="bi bi-tag me-1"></i>@Model.Category?.Name</div>
+        <div class="desc">@Model.Description</div>
+        <div class="footer-row">
+            <span class="ff-price">₹@Model.Price.ToString("0")<small> / plate</small></span>
+            @if (Model.IsAvailable)
+            {
+                <form asp-controller="Cart" asp-action="Add" method="post" class="d-inline">
+                    <input type="hidden" name="foodItemId" value="@Model.Id" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn ff-btn-primary btn-sm">
+                        <i class="bi bi-cart-plus me-1"></i>Add
+                    </button>
+                </form>
+            }
+            else
+            {
+                <button class="btn btn-secondary btn-sm" disabled>Not available</button>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,28 @@
+@model FoodItem
+@{
+    ViewData["Title"] = $"Delete {Model.Name}";
+}
+
+<section class="ff-page-header">
+    <div class="container">
+        <h1 class="mb-0">Delete Food Item</h1>
+    </div>
+</section>
+
+<div class="container" style="margin-top:-2.5rem;max-width:640px;">
+    <div class="ff-table-card p-4 text-center">
+        <img src="@Model.ImagePath" alt="@Model.Name" class="rounded-4 mb-3" style="width:160px;height:120px;object-fit:cover;"
+             onerror="this.onerror=null;this.src='/images/foods/fallback.svg';" />
+        <h4 class="ff-section-title">@Model.Name</h4>
+        <p class="text-muted">@Model.Category?.Name · ₹@Model.Price.ToString("0")</p>
+        <div class="alert alert-warning small">
+            <i class="bi bi-exclamation-triangle me-1"></i>
+            Are you sure? If this item has past orders, it will be marked <strong>unavailable</strong> instead of deleted so order history stays intact.
+        </div>
+        <form asp-action="Delete" method="post" class="d-flex gap-2 justify-content-center">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn btn-danger px-4"><i class="bi bi-trash me-1"></i>Yes, delete</button>
+            <a class="btn ff-btn-light" asp-action="Foods">Cancel</a>
+        </form>
+    </div>
+</div>

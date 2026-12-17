@@ -1,0 +1,199 @@
+@model HomeViewModel
+@{
+    ViewData["Title"] = "Fresh Home-cooked Meals & Cravings Delivered";
+}
+
+<!-- Hero -->
+<section class="ff-hero">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <span class="ff-hero-pill mb-3"><i class="bi bi-lightning-charge-fill"></i> Delivery in under 30 minutes</span>
+                <h1>Authentic Flavours,<br />Delivered <span class="ff-accent-text" style="color:#ffb27a;">Fresh &amp; Hot</span></h1>
+                <p class="ff-hero-sub mt-3">
+                    From steaming South Indian tiffins to smoky dum biryanis — 74+ dishes
+                    cooked fresh in our kitchen and delivered to your door.
+                </p>
+                <form class="ff-hero-search input-group mt-4" asp-controller="Menu" asp-action="Index" method="get">
+                    <input type="search" name="q" class="form-control" placeholder="Search for biriyani, dosa, cold coffee..." aria-label="Search food" />
+                    <button class="btn ff-btn-primary" type="submit"><i class="bi bi-search me-1"></i>Find Food</button>
+                </form>
+                <div class="ff-hero-stats mt-5">
+                    <div><div class="num">74+</div><div class="lbl">Dishes on the menu</div></div>
+                    <div><div class="num">8</div><div class="lbl">Food categories</div></div>
+                    <div><div class="num">4.8<i class="bi bi-star-fill ms-1" style="font-size:1rem;"></i></div><div class="lbl">Customer rating</div></div>
+                    <div><div class="num">30 min</div><div class="lbl">Average delivery</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Categories -->
+<section class="ff-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="ff-section-kicker">Menu Categories</div>
+            <h2 class="ff-section-title">What are you craving today?</h2>
+        </div>
+        <div class="row g-4">
+            @foreach (var cat in Model.Categories)
+            {
+                var catImage = SeedData.Categories.FirstOrDefault(c => c.Slug == cat.Slug)?.ImageFile ?? "masala-dosa.jpg";
+                <div class="col-6 col-md-4 col-lg-3">
+                    <a class="ff-category-card" asp-controller="Menu" asp-action="Index" asp-route-categoryId="@cat.Id">
+                        <div class="img-wrap">
+                            <img src="/images/foods/@catImage" alt="@cat.Name" loading="lazy"
+                                 onerror="this.onerror=null;this.src='/images/foods/fallback.svg';" />
+                        </div>
+                        <div class="body">
+                            <div class="name">@cat.Name</div>
+                            <div class="desc">@cat.Foods.Count dishes</div>
+                        </div>
+                    </a>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Popular items -->
+<section class="ff-section">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4 flex-wrap gap-2">
+            <div>
+                <div class="ff-section-kicker">Customer Favourites</div>
+                <h2 class="ff-section-title mb-0">Popular Right Now</h2>
+            </div>
+            <a class="btn ff-btn-outline btn-sm" asp-controller="Menu" asp-action="Index">View Full Menu <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+        <div class="row g-4">
+            @foreach (var item in Model.PopularItems)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <partial name="_FoodCard" model="item" />
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- Offers -->
+<section class="ff-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="ff-section-kicker">Deals of the Day</div>
+            <h2 class="ff-section-title">Today's Special Offers</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="ff-offer-card h-100">
+                    <span class="ff-chip ff-chip-popular mb-2" style="background:rgba(255,255,255,.25);color:#fff;">Limited Time</span>
+                    <h5>Flat 20% OFF on Biryanis</h5>
+                    <p class="mb-3" style="font-size:.9rem;">Use code at checkout on orders above ₹299.</p>
+                    <span class="ff-offer-code">BIRYANI20</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ff-offer-card alt h-100">
+                    <span class="ff-chip mb-2" style="background:rgba(255,255,255,.25);color:#fff;">Free Delivery</span>
+                    <h5>Free Delivery over ₹499</h5>
+                    <p class="mb-3" style="font-size:.9rem;">Order ₹499 or more and skip the delivery fee entirely.</p>
+                    <span class="ff-offer-code">AUTO APPLIED</span>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ff-offer-card deep h-100">
+                    <span class="ff-chip mb-2" style="background:rgba(255,255,255,.25);color:#fff;">Combo Deal</span>
+                    <h5>South Indian Breakfast Combo</h5>
+                    <p class="mb-3" style="font-size:.9rem;">Idli + Vada + Filter Coffee at a combo price every morning.</p>
+                    <span class="ff-offer-code">MORNING50</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Today's special dishes -->
+@if (Model.Specials.Any())
+{
+    <section class="ff-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <div class="ff-section-kicker">Chef's Recommendation</div>
+                <h2 class="ff-section-title">Today's Specials</h2>
+            </div>
+            <div class="row g-4">
+                @foreach (var item in Model.Specials)
+                {
+                    <div class="col-6 col-lg-3">
+                        <partial name="_FoodCard" model="item" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Best sellers -->
+@if (Model.BestSellers.Any())
+{
+    <section class="ff-section">
+        <div class="container">
+            <div class="text-center mb-4">
+                <div class="ff-section-kicker">Flying off the Plates</div>
+                <h2 class="ff-section-title">Best Sellers</h2>
+            </div>
+            <div class="row g-4">
+                @foreach (var item in Model.BestSellers)
+                {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <partial name="_FoodCard" model="item" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<!-- Reviews -->
+<section class="ff-section">
+    <div class="container">
+        <div class="text-center mb-4">
+            <div class="ff-section-kicker">Testimonials</div>
+            <h2 class="ff-section-title">What Our Customers Say</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="ff-review-card">
+                    <div class="stars mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="quote">"The Ghee Roast took me straight back to Mangaluru. Crispy, golden and soaked in ghee — exactly how it should be. Delivery was piping hot too!"</p>
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <span class="ff-avatar">P</span>
+                        <div><strong class="text-dark">Priya Ramesh</strong><div class="small text-muted">Orders Ghee Roast weekly</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ff-review-card">
+                    <div class="stars mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="quote">"Best Hyderabadi biriyani outside Hyderabad, hands down. The mirchi ka salan next to the dum biriyani is the real deal. Ordering every weekend now."</p>
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <span class="ff-avatar">A</span>
+                        <div><strong class="text-dark">Arjun Krishnan</strong><div class="small text-muted">Biriyani lover</div></div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ff-review-card">
+                    <div class="stars mb-2"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-half"></i></div>
+                    <p class="quote">"As a student, the prices are unbeatable. Samosas at ₹30 and cold coffee that tastes homemade. The tracking page keeps me hooked while I wait."</p>
+                    <div class="d-flex align-items-center gap-2 mt-3">
+                        <span class="ff-avatar">S</span>
+                        <div><strong class="text-dark">Sneha Venkatesh</strong><div class="small text-muted">Regular customer</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

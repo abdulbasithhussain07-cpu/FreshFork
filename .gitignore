@@ -1,0 +1,47 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+
+# User-specific files
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# Visual Studio / VS Code
+.vs/
+.vscode/
+.idea/
+
+# Database files (SQLite) - never commit the live database
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Uploads are user content, not source
+FreshFork.Web/wwwroot/images/uploads/
+
+# NuGet
+*.nupkg
+packages/
+!packages/build/
+
+# MSTest / coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.visualstate
+coverage*.json
+coverage*.xml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Secrets
+appsettings.Production.json
+*.pfx
+*.pem

@@ -1,0 +1,22 @@
+@{
+    ViewData["Title"] = "Admin Login";
+}
+
+<div class="container" style="max-width:440px;margin-top:6rem;">
+    <div class="ff-cart-card p-4 p-md-5">
+        <div class="text-center mb-4">
+            <span class="ff-brand-icon" style="width:56px;height:56px;font-size:1.6rem;"><i class="bi bi-shield-lock"></i></span>
+            <h4 class="ff-section-title mt-3 mb-1">Admin Login</h4>
+            <p class="text-muted small mb-0">FreshFork management dashboard</p>
+        </div>
+        <form method="post" asp-action="Login">
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            <div asp-validation-summary="All" class="text-danger small mb-3"></div>
+            <div class="mb-3">
+                <label class="form-label fw-semibold">Password</label>
+                <input type="password" name="password" class="form-control" autofocus required placeholder="Enter admin password" />
+            </div>
+            <button type="submit" class="btn ff-btn-primary w-100"><i class="bi bi-box-arrow-in-right me-1"></i>Sign In</button>
+        </form>
+    </div>
+</div>

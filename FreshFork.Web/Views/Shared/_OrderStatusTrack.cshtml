@@ -1,0 +1,36 @@
+@model Order
+@{
+    var steps = new (OrderStatus Status, string Label, string Icon)[]
+    {
+        (OrderStatus.Pending, "Placed", "bi-bag-check"),
+        (OrderStatus.Confirmed, "Confirmed", "bi-check2-circle"),
+        (OrderStatus.Preparing, "Preparing", "bi-fire"),
+        (OrderStatus.OutForDelivery, "On the way", "bi-scooter"),
+        (OrderStatus.Delivered, "Delivered", "bi-house-check"),
+    };
+}
+
+@if (Model.Status == OrderStatus.Cancelled)
+{
+    <div class="alert alert-danger d-flex align-items-center gap-2">
+        <i class="bi bi-x-circle-fill"></i> This order was cancelled.
+    </div>
+}
+else
+{
+    <div class="ff-status-track">
+        @{
+            int currentIndex = -1;
+            for (int i = 0; i < steps.Length; i++)
+                if ((int)steps[i].Status <= (int)Model.Status) currentIndex = i;
+        }
+        @for (int i = 0; i < steps.Length; i++)
+        {
+            var cls = i < currentIndex ? "done" : (i == currentIndex ? "current" : "");
+            <div class="ff-status-step @cls">
+                <div class="dot"><i class="bi @steps[i].Icon"></i></div>
+                <div class="lbl">@steps[i].Label</div>
+            </div>
+        }
+    </div>
+}

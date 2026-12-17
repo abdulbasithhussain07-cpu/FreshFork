@@ -1,0 +1,59 @@
+@model Order
+@{
+    ViewData["Title"] = $"Order {Model.OrderNumber} Confirmed";
+}
+
+<div class="container" style="max-width:760px;margin-top:3rem;">
+    <div class="ff-cart-card p-4 p-md-5 text-center">
+        <div class="mb-3">
+            <span style="width:84px;height:84px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#d1f0e5;color:#2a9d8f;font-size:2.6rem;">
+                <i class="bi bi-check-lg"></i>
+            </span>
+        </div>
+        <h2 class="ff-section-title">Order Placed Successfully!</h2>
+        <p class="text-muted">Thank you, @Model.Customer?.Name. Your food is being readied with love.</p>
+
+        <div class="alert alert-light border d-inline-flex align-items-center gap-2 my-3">
+            <span class="text-muted small">Your order number:</span>
+            <strong class="fs-5 text-dark">@Model.OrderNumber</strong>
+            <button class="btn btn-sm btn-outline-secondary" type="button"
+                    onclick="navigator.clipboard && navigator.clipboard.writeText('@Model.OrderNumber')">
+                <i class="bi bi-clipboard"></i>
+            </button>
+        </div>
+        <p class="small text-muted">Save this number — you can track your order any time from <strong>My Orders</strong>.</p>
+
+        <partial name="_OrderStatusTrack" model="Model" />
+
+        <div class="table-responsive text-start mt-4">
+            <table class="table ff-table mb-0">
+                <thead><tr><th>Item</th><th class="text-center">Qty</th><th class="text-end">Price</th></tr></thead>
+                <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr>
+                        <td>@item.FoodName</td>
+                        <td class="text-center">@item.Quantity</td>
+                        <td class="text-end">₹@item.LineTotal.ToString("0")</td>
+                    </tr>
+                }
+                <tr><td colspan="2" class="text-end text-muted">GST (5%)</td><td class="text-end">₹@Model.TaxAmount.ToString("0.00")</td></tr>
+                <tr><td colspan="2" class="text-end text-muted">Delivery</td><td class="text-end">@(Model.DeliveryCharge == 0 ? "FREE" : $"₹{Model.DeliveryCharge:0.00}")</td></tr>
+                <tr class="fw-bold"><td colspan="2" class="text-end">Total</td><td class="text-end">₹@Model.TotalAmount.ToString("0.00")</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-start small text-muted mt-3">
+            <div><i class="bi bi-geo-alt me-2"></i>@Model.DeliveryAddress</div>
+            <div><i class="bi bi-telephone me-2"></i>@Model.Customer?.PhoneNumber · Cash on Delivery</div>
+        </div>
+
+        <div class="d-flex gap-2 justify-content-center mt-4 flex-wrap">
+            <a class="btn ff-btn-primary" asp-action="Details" asp-route-orderNumber="@Model.OrderNumber">
+                <i class="bi bi-geo-alt me-1"></i>Track Order
+            </a>
+            <a class="btn ff-btn-light" asp-controller="Menu" asp-action="Index">Order More</a>
+        </div>
+    </div>
+</div>
