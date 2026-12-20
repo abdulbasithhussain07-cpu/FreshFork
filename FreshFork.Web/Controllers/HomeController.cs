@@ -18,6 +18,7 @@ public class HomeController : Controller
         var vm = new HomeViewModel
         {
             Categories = await _db.Categories
+                .Include(c => c.Foods)
                 .OrderBy(c => c.DisplayOrder)
                 .ToListAsync(),
             PopularItems = await _db.FoodItems

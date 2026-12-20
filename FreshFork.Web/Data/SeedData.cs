@@ -22,9 +22,9 @@ public static class SeedData
         new("Chinese", "chinese", "Indo-Chinese favourites — wok-tossed rice, noodles and starters.", "bi-lightning-charge", "chilli-chicken.jpg"),
         new("Biriyani", "biriyani", "Fragrant dum biryanis slow-cooked with saffron and spices.", "bi-cup-hot", "chicken-biriyani.jpg"),
         new("Fast Food", "fast-food", "Burgers, pizzas, shawarma and more for quick cravings.", "bi-lightning", "chicken-burger.jpg"),
-        new("Snacks", "snacks", "Evening snacks and bite-sized favourites.", "bi-cookie", "samosa.jpg"),
-        new("Desserts", "desserts", "Sweet endings — classics and cold desserts.", "bi-cake2", "gulab-jamun.jpg"),
-        new("Drinks", "drinks", "Juices, milkshakes, cold coffee and refreshers.", "bi-cup-straw", "cold-coffee.jpg"),
+        new("Snacks", "snacks", "Evening snacks and bite-sized favourites.", "bi-cookie", "samosa.png"),
+        new("Desserts", "desserts", "Sweet endings — classics and cold desserts.", "bi-cake2", "gulab-jamun.png"),
+        new("Drinks", "drinks", "Juices, milkshakes, cold coffee and refreshers.", "bi-cup-straw", "cold-coffee.png"),
     };
 
     public static readonly FoodSeed[] Foods =
@@ -44,6 +44,8 @@ public static class SeedData
         new("Sambar Vada", "south-indian", "Soft vada soaked in hot, flavourful sambar.", 50m, true, false, false),
         new("Uttapam", "south-indian", "Thick pancake topped with onions, tomatoes and green chillies.", 80m, true, false, false),
         new("Mini Tiffin", "south-indian", "A delightful platter of assorted tiffins to try everything.", 120m, true, true, false),
+        new("Parrota", "south-indian", "Flaky, layered Kerala parotta served with chicken or veg curry.", 40m, true, false, false),
+        new("Kothu Parrota", "south-indian", "Shredded parotta stir-fried with spices, eggs and your choice of masala.", 140m, false, true, false),
 
         // ---------- North Indian ----------
         new("Chapati", "north-indian", "Soft whole-wheat flatbread fresh off the tawa.", 15m, true, false, false),
@@ -51,11 +53,9 @@ public static class SeedData
         new("Garlic Naan", "north-indian", "Naan topped with garlic and coriander from the tandoor.", 70m, true, false, false),
         new("Paneer Butter Masala", "north-indian", "Cottage cheese cubes in a rich, creamy tomato-butter gravy.", 220m, true, false, true),
         new("Butter Chicken", "north-indian", "Tandoori chicken simmered in a silky makhani gravy.", 280m, false, true, true),
-        new("Veg Fried Rice", "north-indian", "Fragrant rice wok-tossed with fresh vegetables.", 140m, true, false, false),
         new("Dal Tadka", "north-indian", "Yellow lentils finished with a smoky ghee tempering.", 160m, true, false, false),
         new("Palak Paneer", "north-indian", "Cottage cheese in a creamy spiced spinach gravy.", 200m, true, false, false),
         new("Chole Bhature", "north-indian", "Spicy chickpea curry with fluffy fried bhature.", 120m, true, true, false),
-        new("Vegetable Biryani", "north-indian", "Aromatic basmati layered with vegetables and fried onions.", 180m, true, false, false),
 
         // ---------- Chinese ----------
         new("Veg Fried Rice", "chinese", "Classic Indo-Chinese rice tossed with vegetables and spring onion.", 130m, true, true, false),
@@ -75,6 +75,8 @@ public static class SeedData
         new("Veg Biriyani", "biriyani", "Garden vegetables and mint layered in aromatic rice.", 170m, true, false, false),
         new("Hyderabadi Biriyani", "biriyani", "Authentic kacchi dum biriyani with mirchi ka salan.", 280m, false, true, true),
         new("Chicken 65 Biriyani", "biriyani", "Biriyani topped with fiery Chicken 65.", 260m, false, false, false),
+        new("Chicken Mandi", "biriyani", "Smoky grilled chicken served over fragrant mandi rice with salad and sauce.", 280m, false, false, false),
+        new("Mutton Mandi", "biriyani", "Tender slow-cooked mutton served over fragrant mandi rice with salad.", 340m, false, false, false),
 
         // ---------- Fast Food ----------
         new("Chicken Burger", "fast-food", "Grilled chicken patty with crisp lettuce and creamy mayo.", 140m, false, true, false),
@@ -91,7 +93,6 @@ public static class SeedData
         // ---------- Snacks ----------
         new("Samosa", "snacks", "Crispy pastry pocket stuffed with spiced potatoes and peas.", 30m, true, true, false),
         new("Puffs", "snacks", "Flaky puffs stuffed with masala vegetables or chicken.", 50m, true, false, false),
-        new("French Fries", "snacks", "Thin crispy fries tossed with peri-peri seasoning.", 90m, true, false, false),
         new("Chicken 65", "snacks", "Fiery deep-fried chicken tossed with curry leaves.", 200m, false, true, false),
         new("Chicken Lollipop", "snacks", "Frenched chicken wings, crispy and sassy.", 220m, false, false, false),
         new("Onion Pakoda", "snacks", "Monsoon favourite — crisp onion fritters with spice.", 60m, true, false, false),
@@ -118,6 +119,7 @@ public static class SeedData
         new("Milkshake", "drinks", "Thick shakes in vanilla, strawberry or chocolate.", 120m, true, false, false),
         new("Soft Drinks", "drinks", "Chilled fizzy drinks — choose your flavour.", 50m, true, false, false),
         new("Water Bottle", "drinks", "Sealed 1 litre bottled drinking water.", 20m, true, false, false),
+        new("Tea", "drinks", "Freshly brewed Indian tea with milk and warming spices.", 30m, true, false, false),
     };
 
     /// <summary>Wikimedia Commons search terms used to fetch a matching photo per item.</summary>

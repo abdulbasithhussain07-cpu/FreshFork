@@ -13,7 +13,9 @@ public class MenuController : Controller
 
     public async Task<IActionResult> Index(string? q, int? categoryId, string? veg)
     {
-        IQueryable<Models.FoodItem> query = _db.FoodItems.Include(f => f.Category);
+        IQueryable<Models.FoodItem> query = _db.FoodItems
+            .Where(f => f.IsAvailable)
+            .Include(f => f.Category);
 
         if (!string.IsNullOrWhiteSpace(q))
         {

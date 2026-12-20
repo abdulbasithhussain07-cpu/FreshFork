@@ -14,10 +14,25 @@
 </head>
 <body>
     <header>
+        <div class="ff-announcement" role="region" aria-label="Special offers">
+            <span class="visually-hidden">Extra mayonnaise: ₹25. First order offer: 20% off.</span>
+            <div class="ff-announcement-track" aria-hidden="true">
+                @for (var group = 0; group < 2; group++)
+                {
+                    <div class="ff-announcement-group">
+                        @for (var copy = 0; copy < 8; copy++)
+                        {
+                            <span>Extra mayonnaise: ₹25</span>
+                            <span>First order offer: 20% OFF</span>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
         <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top ff-navbar shadow-sm">
             <div class="container">
                 <a class="navbar-brand ff-brand" asp-controller="Home" asp-action="Index">
-                    <span class="ff-brand-icon"><i class="bi bi-shop"></i></span>
+                    <img class="ff-brand-icon" src="~/images/freshfork-mark.svg" alt="" aria-hidden="true" />
                     Fresh<span class="ff-accent-text">Fork</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
@@ -84,7 +99,7 @@
             <div class="row g-4">
                 <div class="col-lg-4">
                     <a class="navbar-brand ff-brand text-white" asp-controller="Home" asp-action="Index">
-                        <span class="ff-brand-icon"><i class="bi bi-shop"></i></span>
+                        <img class="ff-brand-icon" src="~/images/freshfork-mark.svg" alt="" aria-hidden="true" />
                         Fresh<span class="ff-accent-text">Fork</span>
                     </a>
                     <p class="mt-3 ff-footer-text">
