@@ -45,7 +45,7 @@ a { text-decoration: none; }
 .ff-announcement-track {
     display: flex;
     width: max-content;
-    animation: ff-announcement-scroll 18s linear infinite;
+    animation: ff-announcement-scroll 36s linear infinite;
 }
 
 .ff-announcement-group {
