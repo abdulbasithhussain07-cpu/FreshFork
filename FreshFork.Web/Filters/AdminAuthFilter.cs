@@ -6,8 +6,8 @@ using System.Text;
 namespace FreshFork.Web.Filters;
 
 /// <summary>
-/// Cookie-based guard for the /Admin area. The password is configured in
-/// appsettings.json (AppSettings:AdminPassword) — no hard-coded secret in code.
+/// Cookie-based guard for the /Admin area. The password comes from configuration
+/// (AppSettings:AdminPassword) and must not be stored in tracked settings files.
 /// </summary>
 public class AdminAuthFilter : IAuthorizationFilter
 {
