@@ -18,7 +18,7 @@ public class OrdersController : Controller
     public OrdersController(ApplicationDbContext db) => _db = db;
 
     [HttpGet]
-    public IActionResult Checkout()
+    public async Task<IActionResult> Checkout()
     {
         var cart = HttpContext.Session.GetCart();
         if (cart.Items.Count == 0)
@@ -26,10 +26,27 @@ public class OrdersController : Controller
             TempData["CartMessage"] = "Your cart is empty. Add something tasty first!";
             return RedirectToAction("Index", "Cart");
         }
-        return View(new CheckoutViewModel { Cart = cart });
+
+        var model = new CheckoutViewModel { Cart = cart };
+        if (int.TryParse(HttpContext.Session.GetString(CustomerController.CustomerIdSessionKey), out var customerId))
+        {
+            var customer = await _db.Customers.FindAsync(customerId);
+            if (customer is not null)
+            {
+                model.CustomerName = customer.Name;
+                model.PhoneNumber = customer.PhoneNumber;
+            }
+            else
+            {
+                HttpContext.Session.Remove(CustomerController.CustomerIdSessionKey);
+            }
+        }
+
+        return View(model);
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Checkout(CheckoutViewModel model)
     {
         var cart = HttpContext.Session.GetCart();
@@ -58,21 +75,41 @@ public class OrdersController : Controller
             }
         }
 
-        var customer = await _db.Customers.FirstOrDefaultAsync(c => c.PhoneNumber == model.PhoneNumber.Trim());
-        if (customer is null)
+        Customer? customer;
+        if (int.TryParse(HttpContext.Session.GetString(CustomerController.CustomerIdSessionKey), out var customerId))
         {
-            customer = new Customer
+            customer = await _db.Customers.FindAsync(customerId);
+            if (customer is null)
             {
-                Name = model.CustomerName.Trim(),
-                PhoneNumber = model.PhoneNumber.Trim(),
-                CreatedAt = DateTime.UtcNow
-            };
-            _db.Customers.Add(customer);
-            await _db.SaveChangesAsync();
+                HttpContext.Session.Remove(CustomerController.CustomerIdSessionKey);
+                return RedirectToAction("Login", "Customer", new { returnUrl = Url.Action(nameof(Checkout)) });
+            }
+            customer.Name = model.CustomerName.Trim();
         }
         else
         {
-            customer.Name = model.CustomerName.Trim();
+            var phoneNumber = model.PhoneNumber.Trim();
+            customer = await _db.Customers.FirstOrDefaultAsync(c => c.PhoneNumber == phoneNumber);
+            if (customer?.PasswordHash != null)
+            {
+                TempData["CartMessage"] = "This phone number belongs to a customer account. Please sign in before placing the order.";
+                return RedirectToAction("Login", "Customer", new { returnUrl = Url.Action(nameof(Checkout)) });
+            }
+            if (customer is null)
+            {
+                customer = new Customer
+                {
+                    Name = model.CustomerName.Trim(),
+                    PhoneNumber = phoneNumber,
+                    CreatedAt = DateTime.UtcNow
+                };
+                _db.Customers.Add(customer);
+                await _db.SaveChangesAsync();
+            }
+            else
+            {
+                customer.Name = model.CustomerName.Trim();
+            }
         }
 
         var order = new Order
@@ -134,6 +171,9 @@ public class OrdersController : Controller
 
     public async Task<IActionResult> History(string? lookupNumber, string? lookupPhone)
     {
+        if (int.TryParse(HttpContext.Session.GetString(CustomerController.CustomerIdSessionKey), out _))
+            return RedirectToAction(nameof(CustomerController.Orders), "Customer");
+
         List<Order> orders = new();
 
         if (!string.IsNullOrWhiteSpace(lookupNumber) && !string.IsNullOrWhiteSpace(lookupPhone))
@@ -166,10 +206,22 @@ public class OrdersController : Controller
     private async Task<Order?> LoadOrder(string? orderNumber)
     {
         if (string.IsNullOrWhiteSpace(orderNumber)) return null;
-        return await _db.Orders
+
+        var order = await _db.Orders
             .Include(o => o.Items)
             .Include(o => o.Customer)
             .FirstOrDefaultAsync(o => o.OrderNumber == orderNumber.Trim());
+
+        if (order is null)
+            return null;
+
+        if (int.TryParse(HttpContext.Session.GetString(CustomerController.CustomerIdSessionKey), out var customerId))
+            return order.CustomerId == customerId ? order : null;
+
+        var myOrders = HttpContext.Session.GetString(MyOrdersSessionKey);
+        return myOrders?.Split(',', StringSplitOptions.RemoveEmptyEntries).Contains(order.OrderNumber) == true
+            ? order
+            : null;
     }
 
     private string GenerateOrderNumber()

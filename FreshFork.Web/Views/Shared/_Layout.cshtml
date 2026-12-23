@@ -48,8 +48,26 @@
                             <a class="nav-link" asp-controller="Menu" asp-action="Index"><i class="bi bi-journal-text d-lg-none d-inline me-1"></i>Menu</a>
                         </li>
                         <li class="nav-item">
+                            @if (Context.Session.GetString("FreshForkCustomerId") is not null)
+                            {
+                                <a class="btn ff-btn-outline my-1" asp-controller="Customer" asp-action="Orders"><i class="bi bi-person-circle me-1"></i>My Purchases</a>
+                            }
+                            else
+                            {
+                                <a class="btn ff-btn-outline my-1" asp-controller="Customer" asp-action="Login"><i class="bi bi-person-circle me-1"></i>Customer Login</a>
+                            }
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link" asp-controller="Orders" asp-action="History"><i class="bi bi-clock-history d-lg-none d-inline me-1"></i>My Orders</a>
                         </li>
+                        @if (Context.Session.GetString("FreshForkCustomerId") is not null)
+                        {
+                            <li class="nav-item">
+                                <form asp-controller="Customer" asp-action="Logout" method="post">
+                                    <button class="nav-link border-0 bg-transparent" type="submit">Sign Out</button>
+                                </form>
+                            </li>
+                        }
                         <li class="nav-item">
                             <a class="nav-link" asp-controller="Admin" asp-action="Dashboard"><i class="bi bi-speedometer2 d-lg-none d-inline me-1"></i>Admin</a>
                         </li>

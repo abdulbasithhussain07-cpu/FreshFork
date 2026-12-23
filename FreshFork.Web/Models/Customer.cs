@@ -12,6 +12,8 @@ public class Customer
     [Required, StringLength(20)]
     public string PhoneNumber { get; set; } = string.Empty;
 
+    public string? PasswordHash { get; set; }
+
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public ICollection<Order> Orders { get; set; } = new List<Order>();
