@@ -54,7 +54,9 @@
                             }
                             else
                             {
-                                <a class="btn ff-btn-outline my-1" asp-controller="Customer" asp-action="Login"><i class="bi bi-person-circle me-1"></i>Customer Login</a>
+                                <button class="btn ff-btn-outline my-1" type="button" data-bs-toggle="modal" data-bs-target="#customerLoginModal">
+                                    <i class="bi bi-person-circle me-1"></i>Customer Login
+                                </button>
                             }
                         </li>
                         <li class="nav-item">
@@ -89,6 +91,49 @@
             </div>
         </nav>
     </header>
+
+    @if (Context.Session.GetString("FreshForkCustomerId") is null)
+    {
+        <div class="modal fade" id="customerLoginModal" tabindex="-1" aria-labelledby="customerLoginModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content ff-cart-card">
+                    <div class="modal-header border-0 pb-0">
+                        <div>
+                            <h2 class="modal-title ff-section-title mb-1" id="customerLoginModalLabel">Welcome back</h2>
+                            <p class="text-muted mb-0">Sign in to see your purchases and order food.</p>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body pt-4">
+                        <form asp-controller="Customer" asp-action="Login" method="post">
+                            <div class="mb-3">
+                                <label for="customerLoginPhoneNumber" class="form-label fw-semibold">Phone Number</label>
+                                <input id="customerLoginPhoneNumber" name="PhoneNumber" class="form-control"
+                                       type="tel" autocomplete="tel" inputmode="numeric" maxlength="10"
+                                       pattern="[6-9][0-9]{9}" required />
+                            </div>
+                            <div class="mb-4">
+                                <label for="customerLoginPassword" class="form-label fw-semibold">Password</label>
+                                <div class="input-group">
+                                    <input id="customerLoginPassword" name="Password" class="form-control"
+                                           type="password" autocomplete="current-password" required />
+                                    <button class="btn btn-outline-secondary" type="button"
+                                            data-toggle-password="customerLoginPassword"
+                                            aria-label="Show password" aria-controls="customerLoginPassword" aria-pressed="false">
+                                        <i class="bi bi-eye" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn ff-btn-primary w-100">Sign In</button>
+                        </form>
+                        <p class="text-center small mt-4 mb-0">
+                            New to FreshFork? <a asp-controller="Customer" asp-action="Register">Create a customer account</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
 
     <main role="main" class="pb-5">
         @if (TempData["CartMessage"] is string cartMessage)
