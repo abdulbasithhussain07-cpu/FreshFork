@@ -23,12 +23,24 @@
             </div>
             <div class="mb-3">
                 <label asp-for="Password" class="form-label fw-semibold"></label>
-                <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                <div class="input-group">
+                    <input asp-for="Password" class="form-control" autocomplete="new-password" />
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="Password"
+                            aria-label="Show password" aria-controls="Password" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
                 <span asp-validation-for="Password" class="text-danger small"></span>
             </div>
             <div class="mb-4">
                 <label asp-for="ConfirmPassword" class="form-label fw-semibold"></label>
-                <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                <div class="input-group">
+                    <input asp-for="ConfirmPassword" class="form-control" autocomplete="new-password" />
+                    <button class="btn btn-outline-secondary" type="button" data-toggle-password="ConfirmPassword"
+                            aria-label="Show password" aria-controls="ConfirmPassword" aria-pressed="false">
+                        <i class="bi bi-eye" aria-hidden="true"></i>
+                    </button>
+                </div>
                 <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
             </div>
             <button type="submit" class="btn ff-btn-primary w-100">Create Account</button>

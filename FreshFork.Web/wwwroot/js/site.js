@@ -3,19 +3,19 @@
 
 // Write your JavaScript code.
 
-const adminPassword = document.getElementById("adminPassword");
-const toggleAdminPassword = document.getElementById("toggleAdminPassword");
+document.querySelectorAll("[data-toggle-password]").forEach((toggle) => {
+    const password = document.getElementById(toggle.dataset.togglePassword);
+    const icon = toggle.querySelector("i");
 
-if (adminPassword && toggleAdminPassword) {
-    const icon = toggleAdminPassword.querySelector("i");
+    if (!password || !icon) return;
 
-    toggleAdminPassword.addEventListener("click", () => {
-        const showingPassword = adminPassword.type === "text";
-        adminPassword.type = showingPassword ? "password" : "text";
-        toggleAdminPassword.setAttribute("aria-label", showingPassword ? "Show password" : "Hide password");
-        toggleAdminPassword.setAttribute("aria-pressed", String(!showingPassword));
+    toggle.addEventListener("click", () => {
+        const showingPassword = password.type === "text";
+        password.type = showingPassword ? "password" : "text";
+        toggle.setAttribute("aria-label", showingPassword ? "Show password" : "Hide password");
+        toggle.setAttribute("aria-pressed", String(!showingPassword));
         icon.classList.toggle("bi-eye", showingPassword);
         icon.classList.toggle("bi-eye-slash", !showingPassword);
-        adminPassword.focus();
+        password.focus();
     });
-}
+});

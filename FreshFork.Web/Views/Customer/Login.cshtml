@@ -9,22 +9,39 @@
             <h1 class="ff-section-title mb-2">Welcome back</h1>
             <p class="text-muted mb-0">Sign in to see your orders and the items you have purchased.</p>
         </div>
-        <form asp-action="Login" method="post">
-            <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
-            <input asp-for="ReturnUrl" type="hidden" />
-            <div class="mb-3">
-                <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
-                <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" maxlength="10" />
-                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
-            </div>
-            <div class="mb-4">
-                <label asp-for="Password" class="form-label fw-semibold"></label>
-                <input asp-for="Password" class="form-control" autocomplete="current-password" />
-                <span asp-validation-for="Password" class="text-danger small"></span>
-            </div>
-            <button type="submit" class="btn ff-btn-primary w-100">Sign In</button>
-        </form>
-        <p class="text-center small mt-4 mb-0">New to FreshFork? <a asp-action="Register">Create a customer account</a></p>
+        @if (Context.Session.GetString("FreshForkCustomerId") is not null)
+        {
+            <p class="text-center mb-3">You are signed in to your customer account.</p>
+            <a class="btn ff-btn-outline w-100 mb-3" asp-action="Orders">My Purchases</a>
+            <form asp-action="Logout" method="post">
+                <button type="submit" class="btn ff-btn-primary w-100">Sign Out</button>
+            </form>
+        }
+        else
+        {
+            <form asp-action="Login" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label fw-semibold"></label>
+                    <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" maxlength="10" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Password" class="form-label fw-semibold"></label>
+                    <div class="input-group">
+                        <input asp-for="Password" class="form-control" autocomplete="current-password" />
+                        <button class="btn btn-outline-secondary" type="button" data-toggle-password="Password"
+                                aria-label="Show password" aria-controls="Password" aria-pressed="false">
+                            <i class="bi bi-eye" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+                <button type="submit" class="btn ff-btn-primary w-100">Sign In</button>
+            </form>
+            <p class="text-center small mt-4 mb-0">New to FreshFork? <a asp-action="Register">Create a customer account</a></p>
+        }
         <p class="text-center small mt-2 mb-0"><a asp-controller="Admin" asp-action="Login">Admin sign in</a></p>
     </div>
 </div>

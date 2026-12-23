@@ -23,9 +23,6 @@ public class CustomerController : Controller
     [HttpGet]
     public IActionResult Login(string? returnUrl = null)
     {
-        if (IsSignedIn())
-            return RedirectToAction(nameof(Orders));
-
         return View(new CustomerLoginViewModel { ReturnUrl = returnUrl });
     }
 
